@@ -1,0 +1,147 @@
+<!DOCTYPE html><html>  <head>  
+<title>For Aarush 💗</title><style>  
+body{  
+    background:black;  
+    color:#ffb6c1;  
+    font-family:monospace;  
+    text-align:center;  
+    overflow:hidden;  
+    margin-top:100px;  
+}  h1{
+font-size:30px;
+padding:20px;
+}
+
+.buttons{
+margin-top:40px;
+}
+
+button{
+padding:12px 24px;
+margin:15px;
+font-size:18px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+transition:0.2s;
+}
+
+#yes{
+background:#ff69b4;
+color:white;
+}
+
+#no{
+background:white;
+color:black;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+</style></head><body><h1 id="question">Will you stay with me forever? 😭💗</h1><div class="buttons">
+<button id="yes" onclick="nextQuestion()">obviously 😼</button>
+<button id="no">no other option left 😭</button>
+
+</div><script>  const questions = [
+
+{
+question: "Will you stay with me forever? 😭💗",
+yes: "obviously 😼",
+no: "no other option left 😭"
+},
+
+{
+question: "Did i annoy you? 🔪",
+yes: "yes 🔪",
+no: "emotionally damaged 😭"
+},
+
+{
+question: "Am i your favorite headache? 😼",
+yes: "unfortunately yes 😭",
+no: "maybe no 🙄"
+},
+
+{
+question: "Did i become your comfort person? 🫂",
+yes: "definitely 💗",
+no: "nohh 🙄"
+},
+
+{
+question: "Can i keep bothering you like this forever? 😭",
+yes: "yes of course 😼",
+no: "no 😭"
+},
+
+{
+question: "Did i mention Anya's name unnecessarily? 😭",
+yes: "yes 🤡",
+no: "no 😼"
+}
+
+];
+
+let currentQuestion = 0;
+
+function nextQuestion(){
+
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+
+document.getElementById("question").innerText =
+questions[currentQuestion].question;
+
+document.getElementById("yes").innerText =
+questions[currentQuestion].yes;
+
+document.getElementById("no").innerText =
+questions[currentQuestion].no;
+
+}
+else{
+
+document.body.innerHTML = `
+
+<h1>  
+Happy Birthday Mr. 6'2 🦤💗😸   
+May i always annoy you like this😌✨  
+</h1>  
+`;  }
+
+}
+
+function moveNoButton(){
+
+const btn = document.getElementById("no");
+
+const maxX = window.innerWidth - btn.offsetWidth - 20;
+const maxY = window.innerHeight - btn.offsetHeight - 20;
+
+const x = Math.random() * maxX;
+const y = Math.random() * maxY;
+
+btn.style.position = "fixed";
+btn.style.left = x + "px";
+btn.style.top = y + "px";
+}
+
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", moveNoButton);
+
+noBtn.addEventListener("touchstart", function(e){
+e.preventDefault();
+moveNoButton();
+});
+
+noBtn.addEventListener("click", function(e){
+e.preventDefault();
+moveNoButton();
+});
+
+</script></body>
+
+</html>
